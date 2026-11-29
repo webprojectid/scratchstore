@@ -1085,6 +1085,229 @@ body {
   .filter-btn { flex: 1; text-align: center; border-right: none; border-bottom: 2px solid var(--paper); }
   .filter-btn:last-child { border-bottom: none; }
 }
+
+/* ─── DASHBOARD, LOOKUP & QRIS MODAL (NEO-BRUTALISM) ─── */
+.dash-section { background: var(--ice); border-bottom: var(--border-3); }
+.dash-inner { max-width: 1200px; margin: 0 auto; padding: var(--sp-xl) var(--sp-md); }
+.neo-box {
+  background: var(--paper);
+  border: var(--border-3);
+  border-radius: var(--radius);
+  padding: var(--sp-md);
+  box-shadow: var(--shadow);
+}
+.neo-input {
+  width: 100%;
+  font-family: var(--ff-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 14px 18px;
+  border: var(--border-3);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+}
+.neo-input:focus { background: #FFFDF2; box-shadow: 4px 4px 0 var(--ink); }
+.neo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 14px 24px;
+  border: var(--border-3);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.neo-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.neo-btn:active { transform: translate(0, 0); box-shadow: none; }
+.neo-btn.volt { background: var(--volt); color: var(--ink); }
+.neo-btn.green { background: var(--green); color: var(--ink); }
+.neo-btn.grape { background: var(--grape); color: var(--ink); }
+.neo-btn.paper { background: var(--paper); color: var(--ink); }
+.neo-btn.sm { padding: 8px 16px; font-size: 0.78rem; box-shadow: 3px 3px 0 var(--ink); }
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--sp-md);
+  margin-top: var(--sp-md);
+}
+.stat-card {
+  background: var(--paper);
+  border: var(--border-3);
+  border-radius: var(--radius);
+  padding: var(--sp-md);
+  box-shadow: var(--shadow);
+}
+.stat-card.volt { background: var(--volt); }
+.stat-card.green { background: var(--green); }
+.stat-card.grape { background: var(--grape); }
+.stat-card-label {
+  font-family: var(--ff-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #333;
+  margin-bottom: 6px;
+}
+.stat-card-val {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.quota-bar-wrap {
+  width: 100%;
+  height: 14px;
+  background: var(--paper);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-top: 10px;
+}
+.quota-bar-fill {
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.3s ease;
+}
+
+.dash-cols {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--sp-md);
+  margin-top: var(--sp-md);
+}
+@media (max-width: 900px) {
+  .dash-cols { grid-template-columns: 1fr; }
+}
+.neo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ff-mono);
+  font-size: 0.82rem;
+}
+.neo-table th, .neo-table td {
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--ink);
+  text-align: left;
+}
+.neo-table th {
+  background: var(--volt);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.code-box {
+  background: #111;
+  color: var(--green);
+  font-family: var(--ff-mono);
+  font-size: 0.82rem;
+  padding: 16px;
+  border: var(--border-3);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  position: relative;
+}
+.tab-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tab-btn {
+  font-family: var(--ff-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  cursor: pointer;
+}
+.tab-btn.active { background: var(--ink); color: var(--volt); }
+
+/* ─── MODAL QRIS ─── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: var(--paper);
+  border: var(--border-3);
+  border-radius: var(--radius);
+  box-shadow: 12px 12px 0 var(--ink);
+  max-width: 520px;
+  width: 100%;
+  padding: var(--sp-md);
+  position: relative;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--volt);
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.qr-frame {
+  background: #fff;
+  border: var(--border-3);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 14px auto;
+  max-width: 280px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.qr-frame img, .qr-frame canvas {
+  width: 230px;
+  height: 230px;
+  object-fit: contain;
+}
+.model-search {
+  max-width: 360px;
+  width: 100%;
+  padding: 12px 18px;
+  border: 2px solid var(--paper);
+  border-radius: var(--radius-pill);
+  background: #222;
+  color: var(--paper);
+  font-family: var(--ff-mono);
+  font-size: 0.9rem;
+  outline: none;
+}
+.model-search:focus { border-color: var(--green); }
 </style>
 </head>
 <body>
@@ -1096,43 +1319,49 @@ body {
 <nav class="navbar" id="navbar">
   <a href="#" class="nav-brand"><span>ScratchAgent</span> Store</a>
   <ul class="nav-links">
-    <li><a href="#tools">Tools</a></li>
     <li><a href="#models">Model</a></li>
     <li><a href="#pricing">Harga</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#lookup">Cek Pesanan</a></li>
     <li><a href="#faq">FAQ</a></li>
   </ul>
-  <a href="https://t.me/horrorcore7" class="nav-cta">Order via Telegram →</a>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <a href="#dashboard" class="nav-cta" style="background:var(--paper);">🔑 Dashboard</a>
+    <a href="#pricing" class="nav-cta">💳 Beli QRIS →</a>
+  </div>
   <button class="nav-hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#tools" onclick="closeMobile()">Tools</a>
-  <a href="#models" onclick="closeMobile()">Model</a>
-  <a href="#pricing" onclick="closeMobile()">Harga</a>
+  <a href="#models" onclick="closeMobile()">Model Ready</a>
+  <a href="#pricing" onclick="closeMobile()">Beli Paket (QRIS)</a>
+  <a href="#dashboard" onclick="closeMobile()">🔑 Login & Dashboard Usage</a>
+  <a href="#lookup" onclick="closeMobile()">🧾 Cek Pesanan / Invoice</a>
   <a href="#faq" onclick="closeMobile()">FAQ</a>
-  <a href="https://t.me/horrorcore7" onclick="closeMobile()">Order via Telegram →</a>
 </div>
 
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-inner">
     <div class="hero-left">
-      <div class="hero-eyebrow">✦ OpenAI Compatible · Base URL + API Key</div>
+      <div class="hero-eyebrow">✦ OpenAI Compatible · Instant QRIS Auto-Delivery</div>
       <h1 class="hero-title">
         <span class="accent">ScratchAgent</span><br>
         <span class="accent-grape">Store</span>
       </h1>
+      <p class="hero-tagline">Satu Base URL & API Key untuk 35+ Model AI Terbaik.</p>
+      <p class="hero-sub">Base URL: <strong>https://scratchagent.store/v1</strong> · Bayar via QRIS otomatis detik itu juga.</p>
       <div class="hero-btns">
-        <a href="#models" class="btn-primary">Lihat Model →</a>
-        <a href="https://t.me/horrorcore7" class="btn-secondary">Order Sekarang →</a>
+        <a href="#pricing" class="btn-primary">💳 Beli Token via QRIS →</a>
+        <a href="#dashboard" class="btn-secondary">🔑 Cek Kuota / Login →</a>
       </div>
       <div class="hero-badges">
-        <span class="badge badge-volt">✦ OpenAI Compatible</span>
-        <span class="badge badge-ice">✦ 35+ Models</span>
-        <span class="badge badge-grape">✦ Bayar Lokal</span>
-        <span class="badge">✦ No CC Required</span>
+        <span class="badge badge-volt">✦ QRIS Otomatis 24/7</span>
+        <span class="badge badge-ice">✦ 35+ Models Ready</span>
+        <span class="badge badge-grape">✦ Dashboard Usage Real-Time</span>
+        <span class="badge">✦ Tanpa Kartu Kredit</span>
       </div>
     </div>
 
@@ -1277,13 +1506,16 @@ body {
   <div class="models-inner">
     <div class="models-header" style="flex-direction:column;align-items:center;">
       <div style="text-align:center; width: 100%;">
-        <div class="section-label" style="background:var(--volt);color:var(--ink);border-color:var(--volt)" id="modelCountLabel">35 Model Tersedia</div>
-        <h2 class="section-heading models-heading">Pilih Model, Copy, Langsung Gas</h2>
+        <div class="section-label" style="background:var(--volt);color:var(--ink);border-color:var(--volt)" id="modelCountLabel">35 Model Ready</div>
+        <h2 class="section-heading models-heading">Katalog Model Ready — Klik untuk Copy</h2>
       </div>
-      <div class="filter-group">
-        <button class="filter-btn active" data-filter="all">Semua</button>
-        <button class="filter-btn" data-filter="TEXT">Text</button>
-        <button class="filter-btn" data-filter="VISION">Vision</button>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%;align-items:center;">
+        <input type="text" id="modelSearchInput" class="model-search" placeholder="Cari model (mis. claude, gpt, deepseek, kimi)...">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="TEXT">Text</button>
+          <button class="filter-btn" data-filter="VISION">Vision</button>
+        </div>
       </div>
     </div>
     <div class="models-grid" id="modelsGrid">
@@ -1292,67 +1524,194 @@ body {
   </div>
 </section>
 
-<!-- PRICING -->
+<!-- PRICING (HARGA RESMI SINKRON TELEGRAM + QRIS LANGSUNG) -->
 <section class="pricing-section section" id="pricing">
   <div class="section-intro">
-    <div class="section-label">Pricelist</div>
-    <h2 class="section-heading">Paket Token, Harga Lokal</h2>
+    <div class="section-label">Pricelist Resmi</div>
+    <h2 class="section-heading">Pilih Paket Token · Bayar Instan via QRIS</h2>
+    <p>Pembayaran diverifikasi otomatis oleh sistem QiosPay QRIS — API Key langsung tampil di layar atau via Bot Telegram @ScratchAgent_Bot.</p>
   </div>
-  <div class="pricing-grid">
+  <div class="pricing-grid" id="pricingGrid">
     <div class="price-card">
-      <div class="price-tokens">10JT</div>
-      <div class="price-duration">14 hari</div>
-      <div class="price-amount">Rp 8.000</div>
-      <div class="price-note">~Rp 0.8/1JT tok</div>
-      <a href="https://t.me/horrorcore7?text=Order%2010JT%20Token" class="price-cta">Order Paket Ini →</a>
-    </div>
-    <div class="price-card">
-      <div class="price-tokens">20JT</div>
-      <div class="price-duration">14 hari</div>
-      <div class="price-amount">Rp 16.000</div>
-      <div class="price-note">~Rp 0.8/1JT tok</div>
-      <a href="https://t.me/horrorcore7?text=Order%2020JT%20Token" class="price-cta">Order Paket Ini →</a>
+      <div class="price-tokens">200M</div>
+      <div class="price-duration">200 Juta Token · 21 Hari</div>
+      <div class="price-amount">Rp 50.000</div>
+      <div class="price-note">Paket Starter · ~Rp 250 / 1JT token</div>
+      <button type="button" class="price-cta" style="cursor:pointer;width:100%;" onclick="openCheckoutModal('200M')">💳 Beli via QRIS →</button>
     </div>
     <div class="price-card popular">
-      <div class="popular-badge">★ Terpopuler</div>
-      <div class="price-tokens">50JT</div>
-      <div class="price-duration">14 hari</div>
-      <div class="price-amount">Rp 18.000</div>
-      <div class="price-note">Paling hemat · ~Rp 0.36/1JT</div>
-      <a href="https://t.me/horrorcore7?text=Order%2050JT%20Token" class="price-cta">Order Paket Ini →</a>
+      <div class="popular-badge">★ Terpopuler · Hemat 20%</div>
+      <div class="price-tokens">500M</div>
+      <div class="price-duration">500 Juta Token · 28 Hari</div>
+      <div class="price-amount">Rp 100.000</div>
+      <div class="price-note">Hemat 20% · ~Rp 200 / 1JT token</div>
+      <button type="button" class="price-cta" style="cursor:pointer;width:100%;" onclick="openCheckoutModal('500M')">💳 Beli via QRIS →</button>
     </div>
     <div class="price-card">
-      <div class="price-tokens">100JT</div>
-      <div class="price-duration">21 hari</div>
-      <div class="price-amount">Rp 32.500</div>
-      <div class="price-note">~Rp 0.33/1JT tok</div>
-      <a href="https://t.me/horrorcore7?text=Order%20100JT%20Token" class="price-cta">Order Paket Ini →</a>
+      <div class="popular-badge" style="background:var(--green);color:var(--ink);">⚡ Hemat 30%</div>
+      <div class="price-tokens">1B</div>
+      <div class="price-duration">1 Miliar Token · 28 Hari</div>
+      <div class="price-amount">Rp 175.000</div>
+      <div class="price-note">Pro Developer · ~Rp 175 / 1JT token</div>
+      <button type="button" class="price-cta" style="cursor:pointer;width:100%;" onclick="openCheckoutModal('1B')">💳 Beli via QRIS →</button>
     </div>
     <div class="price-card">
-      <div class="price-tokens">200JT</div>
-      <div class="price-duration">21 hari</div>
-      <div class="price-amount">Rp 60.000</div>
-      <div class="price-note">~Rp 0.30/1JT tok</div>
-      <a href="https://t.me/horrorcore7?text=Order%20200JT%20Token" class="price-cta">Order Paket Ini →</a>
+      <div class="popular-badge" style="background:var(--grape);color:var(--ink);">🔥 Hemat 42%</div>
+      <div class="price-tokens">2B</div>
+      <div class="price-duration">2 Miliar Token · 28 Hari</div>
+      <div class="price-amount">Rp 290.000</div>
+      <div class="price-note">Tim & Agensi · ~Rp 145 / 1JT token</div>
+      <button type="button" class="price-cta" style="cursor:pointer;width:100%;" onclick="openCheckoutModal('2B')">💳 Beli via QRIS →</button>
     </div>
-    <div class="price-card">
-      <div class="price-tokens">500JT</div>
-      <div class="price-duration">28 hari</div>
-      <div class="price-amount">Rp 130.000</div>
-      <div class="price-note">~Rp 0.26/1JT tok</div>
-      <a href="https://t.me/horrorcore7?text=Order%20500JT%20Token" class="price-cta">Order Paket Ini →</a>
+  </div>
+  <div class="pricing-footer" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+    <span>✦ Bisa beli langsung di web ini atau lewat Bot Telegram resmi kami: <strong>@ScratchAgent_Bot</strong></span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="neo-btn sm paper" onclick="openCheckoutModal('200M', 'topup')">⚡ Top-Up Key Lama</button>
+      <a href="https://t.me/ScratchAgent_Bot" target="_blank" rel="noopener" class="neo-btn sm">🤖 Buka Bot Telegram →</a>
     </div>
-    <div class="price-card">
-      <div class="price-tokens">1 MILIAR</div>
-      <div class="price-duration">28 hari</div>
-      <div class="price-amount">Rp 240.000</div>
-      <div class="price-note">~Rp 0.24/1JT tok</div>
-      <a href="https://t.me/horrorcore7?text=Order%201M%20Token" class="price-cta">Order Paket Ini →</a>
+  </div>
+</section>
+
+<!-- USER LOGIN & DASHBOARD USAGE -->
+<section class="dash-section" id="dashboard">
+  <div class="dash-inner">
+    <div class="section-intro">
+      <div class="section-label" style="background:var(--volt);">User Portal</div>
+      <h2 class="section-heading">Dashboard Pengguna & Cek Usage</h2>
+      <p>Masukkan API Key ScratchAgent Store kamu (<code>sk-sa-...</code>) untuk memantau sisa kuota token, riwayat pemakaian model, masa aktif, dan top-up kuota.</p>
     </div>
-    <div class="price-card" style="background:var(--ice);justify-content:center;align-items:center;text-align:center;">
-      <div style="font-family:var(--ff-mono);font-size:0.95rem;color:var(--ink);font-weight:700;margin-bottom:12px;">Butuh lebih besar?</div>
-      <a href="https://t.me/horrorcore7" class="btn-primary" style="font-size:0.85rem;padding:12px 24px;">Chat Kami →</a>
+
+    <!-- LOGIN BOX -->
+    <div class="neo-box" id="dashLoginBox" style="max-width:680px;margin:0 auto;">
+      <div style="font-weight:700;font-size:1.15rem;margin-bottom:10px;">🔑 Masuk dengan API Key</div>
+      <form id="dashLoginForm" onsubmit="handleDashboardLogin(event)" style="display:flex;gap:12px;flex-wrap:wrap;">
+        <input type="password" id="dashApiKeyInput" class="neo-input" style="flex:1;min-width:240px;" placeholder="sk-sa-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" required>
+        <button type="submit" class="neo-btn volt" id="dashLoginBtn">Cek Kuota & Masuk →</button>
+      </form>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;font-family:var(--ff-mono);font-size:0.8rem;color:#333;">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="dashRememberKey" checked> Simpan sesi key di browser ini
+        </label>
+        <a href="#pricing" style="color:var(--ink);font-weight:700;">Belum punya API Key? Beli Paket →</a>
+      </div>
+      <div id="dashLoginError" style="display:none;margin-top:12px;padding:12px;border:var(--border);border-radius:12px;background:#FFE5E5;color:#B00020;font-family:var(--ff-mono);font-size:0.85rem;font-weight:700;"></div>
     </div>
+
+    <!-- LOGGED-IN DASHBOARD PANEL -->
+    <div id="dashPanel" style="display:none;">
+      <div class="neo-box" style="background:var(--paper);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;">
+        <div>
+          <div style="font-family:var(--ff-mono);font-size:0.78rem;font-weight:700;color:#444;">API KEY AKTIF</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <span id="dashKeyMasked" style="font-family:var(--ff-mono);font-size:1.15rem;font-weight:700;background:var(--volt);padding:4px 12px;border:var(--border);border-radius:8px;">sk-sa-...</span>
+            <span id="dashStatusBadge" class="badge badge-volt">AKTIF</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="neo-btn sm paper" onclick="copyActiveApiKey()">📋 Copy API Key</button>
+          <button type="button" class="neo-btn sm green" onclick="openTopupFromDashboard()">⚡ + Top-Up Kuota</button>
+          <button type="button" class="neo-btn sm volt" onclick="refreshDashboard()">🔄 Refresh</button>
+          <button type="button" class="neo-btn sm grape" onclick="logoutDashboard()">✕ Keluar</button>
+        </div>
+      </div>
+
+      <!-- 4 STAT CARDS -->
+      <div class="dash-grid">
+        <div class="stat-card green">
+          <div class="stat-card-label">Sisa Kuota Token</div>
+          <div class="stat-card-val" id="dashBalanceVal">0</div>
+          <div class="quota-bar-wrap"><div class="quota-bar-fill" id="dashQuotaBar" style="width:100%;"></div></div>
+          <div style="font-family:var(--ff-mono);font-size:0.75rem;margin-top:6px;font-weight:700;" id="dashQuotaPct">100% tersisa</div>
+        </div>
+        <div class="stat-card volt">
+          <div class="stat-card-label">Total Token Terpakai</div>
+          <div class="stat-card-val" id="dashUsedVal">0</div>
+          <div style="font-family:var(--ff-mono);font-size:0.75rem;margin-top:8px;font-weight:700;" id="dashRawTokensNote">Akumulasi pemakaian</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Total Request (30 Hari)</div>
+          <div class="stat-card-val" id="dashReqCountVal">0</div>
+          <div style="font-family:var(--ff-mono);font-size:0.75rem;margin-top:8px;font-weight:700;">OpenAI-Compatible API</div>
+        </div>
+        <div class="stat-card grape">
+          <div class="stat-card-label">Masa Aktif Hingga</div>
+          <div class="stat-card-val" style="font-size:1.35rem;" id="dashExpiresVal">-</div>
+          <div style="font-family:var(--ff-mono);font-size:0.75rem;margin-top:8px;font-weight:700;" id="dashDaysLeftNote">Perpanjang kapan saja via Top-Up</div>
+        </div>
+      </div>
+
+      <!-- USAGE BY MODEL + QUICKSTART CONFIG -->
+      <div class="dash-cols">
+        <div class="neo-box">
+          <div style="font-weight:700;font-size:1.1rem;margin-bottom:12px;">📊 Pemakaian per Model (30 Hari)</div>
+          <div style="overflow-x:auto;">
+            <table class="neo-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Req</th>
+                  <th>Token Charged</th>
+                  <th>Latency</th>
+                </tr>
+              </thead>
+              <tbody id="dashByModelBody">
+                <tr><td colspan="4" style="text-align:center;color:#555;">Belum ada pemakaian tercatat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-weight:700;font-size:1.1rem;margin:20px 0 12px;">🕒 15 Request Terakhir</div>
+          <div style="overflow-x:auto;max-height:260px;">
+            <table class="neo-table">
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Model</th>
+                  <th>Token</th>
+                  <th>Lat</th>
+                </tr>
+              </thead>
+              <tbody id="dashRecentLogsBody">
+                <tr><td colspan="4" style="text-align:center;color:#555;">Belum ada log request.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="neo-box">
+          <div style="font-weight:700;font-size:1.1rem;margin-bottom:10px;">⚡ Koneksi Cepat (Base URL & Snippet)</div>
+          <div style="font-family:var(--ff-mono);font-size:0.8rem;margin-bottom:12px;background:var(--volt);padding:10px 12px;border:var(--border);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span>Base URL: <strong id="dashBaseUrlText">https://scratchagent.store/v1</strong></span>
+            <button type="button" class="neo-btn sm" onclick="copyText('https://scratchagent.store/v1', 'Base URL copied!')">Copy URL</button>
+          </div>
+          <div class="tab-row">
+            <button type="button" class="tab-btn active" onclick="switchSnippetTab('curl', this)">cURL</button>
+            <button type="button" class="tab-btn" onclick="switchSnippetTab('python', this)">Python SDK</button>
+            <button type="button" class="tab-btn" onclick="switchSnippetTab('cursor', this)">Cursor / Cline / Roo</button>
+            <button type="button" class="tab-btn" onclick="switchSnippetTab('node', this)">Node.js</button>
+          </div>
+          <div class="code-box" id="dashSnippetBox"></div>
+          <button type="button" class="neo-btn sm volt" style="margin-top:12px;width:100%;" onclick="copyCurrentSnippet()">📋 Copy Config Snippet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER LOOKUP (SUDAH PERNAH BELI? CEK PESANAN / AMBIL KEY) -->
+<section class="section" id="lookup" style="border-bottom:var(--border-3);">
+  <div class="section-intro">
+    <div class="section-label" style="background:var(--grape);">Order Lookup</div>
+    <h2 class="section-heading">Sudah Bayar? Cek Pesanan & Ambil API Key</h2>
+    <p>Masukkan Nomor Invoice / ID Order kamu (misal <code>SA-500M-...</code>) untuk mengecek status pembayaran QRIS atau mengambil kembali API Key kamu.</p>
+  </div>
+  <div class="neo-box" style="max-width:680px;margin:0 auto;">
+    <form onsubmit="handleOrderLookup(event)" style="display:flex;gap:12px;flex-wrap:wrap;">
+      <input type="text" id="lookupRefInput" class="neo-input" style="flex:1;min-width:220px;" placeholder="Masukkan ID Order (contoh: SA-500M-261129...)" required>
+      <button type="submit" class="neo-btn green" id="lookupBtn">🔍 Cek Pesanan →</button>
+    </form>
+    <div id="lookupResultBox" style="display:none;margin-top:16px;padding:16px;border:var(--border-3);border-radius:var(--radius);background:var(--paper);"></div>
   </div>
 </section>
 
@@ -1366,23 +1725,23 @@ body {
     <div class="howto-grid">
       <div class="howto-card">
         <div class="howto-num">01</div>
-        <div class="howto-title">Order via Telegram</div>
-        <div class="howto-desc">Chat admin, pilih paket, bayar lokal. Langsung dapat <strong>Base URL</strong> + <strong>API Key</strong> dalam hitungan menit.</div>
+        <div class="howto-title">Pilih Paket & Scan QRIS</div>
+        <div class="howto-desc">Klik tombol <strong>Beli via QRIS</strong> di web ini atau via Bot Telegram <strong>@ScratchAgent_Bot</strong>. Bayar pakai e-wallet / m-banking apa saja, API Key <code>sk-sa-...</code> langsung aktif otomatis.</div>
       </div>
       <div class="howto-card">
         <div class="howto-num">02</div>
         <div class="howto-title">Masukkan ke Tool</div>
-        <div class="howto-desc">Paste Base URL dan API Key ke tool kamu: VS Code, 9Router, Cursor, n8n, LobeChat, atau apa pun yang support OpenAI format.</div>
+        <div class="howto-desc">Paste Base URL <code>https://scratchagent.store/v1</code> dan API Key ke tool kamu: VS Code, 9Router, Cursor, Cline, n8n, LobeChat, atau SDK OpenAI.</div>
       </div>
       <div class="howto-card">
         <div class="howto-num">03</div>
-        <div class="howto-title">Pilih Model, Gas!</div>
-        <div class="howto-desc">Copy nama model dari list, paste ke config tool. Tinggal prompt, langsung kerja. Ganti model kapan aja tanpa setting ulang.</div>
+        <div class="howto-title">Pantau Kuota di Dashboard</div>
+        <div class="howto-desc">Login kapan saja di menu <strong>Dashboard</strong> menggunakan API Key kamu untuk cek sisa token, log model, dan top-up kuota tanpa ganti key.</div>
       </div>
     </div>
     <div style="text-align: center;">
       <div class="howto-compat">
-        $ Compatible dengan semua tool yang support <strong>OpenAI format</strong>. Tinggal isi Base URL + API Key
+        $ Compatible dengan semua tool yang support <strong>OpenAI format</strong>. Base URL: <strong>https://scratchagent.store/v1</strong>
       </div>
     </div>
   </div>
@@ -1430,13 +1789,137 @@ body {
 <section class="cta-section" id="contact">
   <div class="cta-inner">
     <h2 class="cta-heading">Gas <span class="volt">Sekarang!</span></h2>
-    <p class="cta-sub">Order via Telegram · respon &lt; 1 jam · aktif 24/7</p>
+    <p class="cta-sub">Pembayaran QRIS Otomatis 24/7 · Web & Bot Telegram @ScratchAgent_Bot</p>
     <div class="cta-btns">
-      <a href="https://t.me/horrorcore7" class="btn-volt">Chat di Telegram →</a>
-      <a href="#models" class="btn-ghost">Lihat Model Dulu →</a>
+      <a href="#pricing" class="btn-volt">💳 Beli via QRIS Sekarang →</a>
+      <a href="https://t.me/ScratchAgent_Bot" target="_blank" rel="noopener" class="btn-ghost">🤖 Order di Bot Telegram →</a>
     </div>
   </div>
 </section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-brand">ScratchAgent Store</div>
+    <div class="footer-power">OpenAI-Compatible AI Token Gateway · Base URL: https://scratchagent.store/v1</div>
+  </div>
+  <div class="footer-links">
+    <a href="#models">Model</a>
+    <a href="#pricing">Harga</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#lookup">Cek Pesanan</a>
+    <a href="https://t.me/ScratchAgent_Bot" target="_blank" rel="noopener">Bot Telegram</a>
+    <a href="https://t.me/horrorcore7" target="_blank" rel="noopener">CS Support</a>
+  </div>
+  <div class="footer-copy">© 2026 ScratchAgent Store. All rights reserved.</div>
+</footer>
+
+<!-- MODAL CHECKOUT QRIS QIOSPAY -->
+<div class="modal-backdrop" id="qrisModal">
+  <div class="modal-card">
+    <button type="button" class="modal-close" onclick="closeCheckoutModal()" aria-label="Tutup">✕</button>
+
+    <!-- STEP 1: FORM PILIH PAKET / TOPUP -->
+    <div id="modalStepForm">
+      <div class="section-label" style="background:var(--volt);margin-bottom:8px;">Checkout QRIS Otomatis</div>
+      <h3 style="font-size:1.6rem;font-weight:700;letter-spacing:-0.03em;margin-bottom:12px;" id="modalPkgTitle">Paket Token AI</h3>
+
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button type="button" class="tab-btn active" id="btnModeNew" style="flex:1;padding:10px;" onclick="setCheckoutKind('new')">✨ Beli API Key Baru</button>
+        <button type="button" class="tab-btn" id="btnModeTopup" style="flex:1;padding:10px;" onclick="setCheckoutKind('topup')">⚡ Top-Up Key Lama</button>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label style="font-family:var(--ff-mono);font-size:0.78rem;font-weight:700;display:block;margin-bottom:6px;">PILIH PAKET TOKEN</label>
+        <select id="modalPkgSelect" class="neo-input" onchange="updateModalPkgSummary()">
+          <option value="200M">200M — 200 Juta Token (21 Hari) · Rp 50.000</option>
+          <option value="500M">500M — 500 Juta Token (28 Hari) · Rp 100.000 (Hemat 20%)</option>
+          <option value="1B">1B — 1 Miliar Token (28 Hari) · Rp 175.000 (Hemat 30%)</option>
+          <option value="2B">2B — 2 Miliar Token (28 Hari) · Rp 290.000 (Hemat 42%)</option>
+        </select>
+      </div>
+
+      <div id="modalTopupKeyWrap" style="display:none;margin-bottom:14px;">
+        <label style="font-family:var(--ff-mono);font-size:0.78rem;font-weight:700;display:block;margin-bottom:6px;">API KEY YANG INGIN DI-TOPUP</label>
+        <input type="text" id="modalTopupKeyInput" class="neo-input" placeholder="sk-sa-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <label style="font-family:var(--ff-mono);font-size:0.78rem;font-weight:700;display:block;margin-bottom:6px;">KONTAK / USERNAME TELEGRAM (OPSIONAL)</label>
+        <input type="text" id="modalContactInput" class="neo-input" placeholder="@username atau nomor WA (opsional)">
+      </div>
+
+      <div id="modalFormError" style="display:none;margin-bottom:12px;padding:10px;border:var(--border);border-radius:10px;background:#FFE5E5;color:#B00020;font-family:var(--ff-mono);font-size:0.82rem;font-weight:700;"></div>
+
+      <button type="button" class="neo-btn green" style="width:100%;font-size:1rem;" id="btnCreateInvoice" onclick="submitCreateInvoice()">💳 Buat Invoice QRIS Sekarang →</button>
+    </div>
+
+    <!-- STEP 2: TAMPILAN QRIS & AUTO-POLLING -->
+    <div id="modalStepInvoice" style="display:none;text-align:center;">
+      <div class="section-label" style="background:var(--volt);margin-bottom:6px;">Menunggu Pembayaran QRIS</div>
+      <div style="font-family:var(--ff-mono);font-size:0.82rem;font-weight:700;" id="invRefText">ID: SA-...</div>
+
+      <div class="qr-frame">
+        <img id="invQrImg" alt="QRIS ScratchAgent Store" style="display:none;">
+        <div id="invQrFallback" style="font-family:var(--ff-mono);font-size:0.78rem;color:#333;padding:12px;">Memuat QRIS...</div>
+      </div>
+
+      <div class="neo-box" style="text-align:left;background:#FFFDF4;margin-bottom:14px;padding:14px;">
+        <div style="display:flex;justify-content:space-between;font-family:var(--ff-mono);font-size:0.85rem;margin-bottom:6px;">
+          <span>Paket</span><strong id="invPkgText">-</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-family:var(--ff-mono);font-size:0.85rem;margin-bottom:6px;">
+          <span>Harga Dasar</span><span id="invBasePriceText">Rp 0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-family:var(--ff-mono);font-size:0.85rem;margin-bottom:8px;">
+          <span>Kode Unik Verifikasi</span><strong id="invUniqueCodeText">+000</strong>
+        </div>
+        <div style="border-top:2px dashed var(--ink);padding-top:8px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:700;">TOTAL TRANSFER</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:1.35rem;font-weight:700;background:var(--green);padding:2px 10px;border:var(--border);border-radius:8px;" id="invTotalAmountText">Rp 0</span>
+            <button type="button" class="neo-btn sm paper" onclick="copyInvoiceAmount()">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-family:var(--ff-mono);font-size:0.8rem;font-weight:700;margin-bottom:14px;color:#222;">
+        ⚠️ Transfer <strong>PERSIS</strong> sesuai Total Transfer (termasuk kode unik) agar terverifikasi otomatis.<br>
+        <span id="invPollStatusText" style="color:#006644;">⏳ Mengecek status pembayaran otomatis...</span>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <button type="button" class="neo-btn sm volt" onclick="manualCheckInvoice()">🔄 Cek Status Sekarang</button>
+        <button type="button" class="neo-btn sm grape" onclick="cancelActiveInvoice()">✕ Batalkan</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: PEMBAYARAN LUNAS & API KEY DELIVERED -->
+    <div id="modalStepDelivered" style="display:none;">
+      <div class="section-label" style="background:var(--green);margin-bottom:8px;">✓ Pembayaran Lunas</div>
+      <h3 style="font-size:1.6rem;font-weight:700;margin-bottom:10px;">Token AI Kamu Sudah Aktif!</h3>
+      <p style="font-family:var(--ff-mono);font-size:0.82rem;color:#333;margin-bottom:14px;">Simpan API Key di bawah ini baik-baik. Kamu bisa langsung memakainya di semua tool OpenAI-compatible.</p>
+
+      <div class="neo-box" style="background:var(--volt);margin-bottom:14px;">
+        <div style="font-family:var(--ff-mono);font-size:0.75rem;font-weight:700;">API KEY SCRATCHAGENT STORE</div>
+        <div id="delivApiKeyText" style="font-family:var(--ff-mono);font-size:1.05rem;font-weight:700;word-break:break-all;background:#fff;padding:12px;border:var(--border);border-radius:10px;margin:8px 0;">sk-sa-...</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="neo-btn sm" onclick="copyDeliveredKey()">📋 Copy API Key</button>
+          <button type="button" class="neo-btn sm paper" onclick="downloadDeliveredKey()">💾 Simpan (.txt)</button>
+        </div>
+      </div>
+
+      <div class="neo-box" style="font-family:var(--ff-mono);font-size:0.82rem;margin-bottom:14px;">
+        <div style="margin-bottom:6px;">• <strong>Base URL</strong> : <code>https://scratchagent.store/v1</code></div>
+        <div style="margin-bottom:6px;">• <strong>Endpoint</strong> : <code>https://scratchagent.store/v1/chat/completions</code></div>
+        <div style="margin-bottom:6px;">• <strong>Total Kuota</strong> : <span id="delivQuotaText">-</span></div>
+        <div>• <strong>Masa Aktif</strong> : <span id="delivExpiresText">-</span></div>
+      </div>
+
+      <button type="button" class="neo-btn green" style="width:100%;" onclick="openDashboardWithDeliveredKey()">🔑 Buka di Dashboard Pengguna →</button>
+    </div>
+  </div>
+</div>
 
 <!-- TOAST -->
 <div id="toast"><span class="toast-check">✓</span><span id="toastMsg">Copied!</span></div>
@@ -1516,19 +1999,32 @@ const models = [
   { name: 'qwen3.8-max-b', mult: '1.4X', type: 'TEXT' },
 ];
 
-// ─── RENDER MODELS ───
+// ─── RENDER MODELS & SEARCH ───
+let currentFilter = 'all';
+let currentSearch = '';
+
+function applyModelFilter() {
+  const q = currentSearch.trim().toLowerCase();
+  document.querySelectorAll('.model-card').forEach(card => {
+    const matchType = currentFilter === 'all' || card.dataset.type === currentFilter;
+    const matchSearch = !q || (card.dataset.name || '').toLowerCase().includes(q);
+    card.classList.toggle('hidden', !(matchType && matchSearch));
+  });
+}
+
 function renderModels(filter) {
+  currentFilter = filter || currentFilter;
   const grid = document.getElementById('modelsGrid');
   grid.innerHTML = '';
   models.forEach(m => {
-    const hidden = filter !== 'all' && m.type !== filter;
     const card = document.createElement('div');
-    card.className = 'model-card' + (hidden ? ' hidden' : '');
+    card.className = 'model-card';
     card.dataset.type = m.type;
+    card.dataset.name = m.name;
     card.innerHTML = `
       <div class="model-info">
         <div class="model-name">${m.name}</div>
-        <div class="model-type ${m.type === 'VISION' ? 'type-vision' : 'type-text'}">${m.type}</div>
+        <div class="model-type ${m.type === 'VISION' ? 'type-vision' : 'type-text'}">${m.type} · READY</div>
       </div>
       <div class="model-meta">
         <span class="model-mult">${m.mult}</span>
@@ -1538,35 +2034,566 @@ function renderModels(filter) {
     card.addEventListener('click', () => copyModel(m.name));
     grid.appendChild(card);
   });
+  applyModelFilter();
 }
 
 renderModels('all');
 
-// Dynamic model count
 const modelCountLabel = document.getElementById('modelCountLabel');
-if (modelCountLabel) modelCountLabel.textContent = models.length + ' Model Tersedia';
+if (modelCountLabel) modelCountLabel.textContent = models.length + ' Model Ready';
 
-// ─── FILTER ───
+// ─── FILTER & SEARCH ───
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('.model-card').forEach(card => {
-      card.classList.toggle('hidden', f !== 'all' && card.dataset.type !== f);
-    });
+    currentFilter = btn.dataset.filter;
+    applyModelFilter();
   });
 });
 
-// ─── COPY MODEL ───
-function copyModel(name) {
-  navigator.clipboard.writeText(name).catch(() => {
+const modelSearchInput = document.getElementById('modelSearchInput');
+if (modelSearchInput) {
+  modelSearchInput.addEventListener('input', (e) => {
+    currentSearch = e.target.value || '';
+    applyModelFilter();
+  });
+}
+
+// ─── COPY HELPERS ───
+function copyText(txt, toastLabel) {
+  navigator.clipboard.writeText(txt).catch(() => {
     const ta = document.createElement('textarea');
-    ta.value = name; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
     document.body.appendChild(ta); ta.select(); document.execCommand('copy');
     document.body.removeChild(ta);
   });
-  showToast(name + ' copied');
+  showToast(toastLabel || 'Copied!');
+}
+
+function copyModel(name) {
+  copyText(name, name + ' copied');
+}
+
+// ─── API BASE URL RESOLUTION (ZERO SUPPLIER LEAK) ───
+const API_BASE = (window.SCRATCH_API_BASE || (
+  (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ? 'http://127.0.0.1:8000'
+    : location.origin
+)).replace(/\/$/, '');
+
+const PUBLIC_V1_URL = 'https://scratchagent.store/v1';
+
+function formatIdr(n) {
+  return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+}
+
+function formatTokens(n) {
+  const v = Number(n || 0);
+  if (v >= 1e9) return (v / 1e9).toFixed(v % 1e9 === 0 ? 0 : 2) + ' Miliar (' + v.toLocaleString('id-ID') + ')';
+  if (v >= 1e6) return (v / 1e6).toFixed(v % 1e6 === 0 ? 0 : 1) + ' Juta (' + v.toLocaleString('id-ID') + ')';
+  return v.toLocaleString('id-ID');
+}
+
+function formatDateId(iso) {
+  if (!iso) return 'Tanpa kedaluwarsa';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+// Sinkronisasi daftar model live dari backend /public/models bila aktif
+(async function syncLiveCatalog() {
+  try {
+    const r = await fetch(API_BASE + '/public/models');
+    if (!r.ok) return;
+    const j = await r.json();
+    if (Array.isArray(j.data) && j.data.length > 0) {
+      models.length = 0;
+      j.data.forEach(m => {
+        models.push({
+          name: m.id,
+          mult: (m.multiplier || 1) + 'X',
+          type: m.type || (m.vision ? 'VISION' : 'TEXT'),
+        });
+      });
+      renderModels(currentFilter);
+      if (modelCountLabel) modelCountLabel.textContent = models.length + ' Model Ready';
+    }
+  } catch (_) {
+    // Gunakan katalog bawaan jika mode statis
+  }
+})();
+
+// ─── USER DASHBOARD & LOGIN ───
+const STORAGE_KEY = 'scratchagent_api_key';
+let activeApiKey = '';
+let activeDashData = null;
+let currentSnippetTab = 'curl';
+
+function buildSnippet(tab, apiKey) {
+  const key = apiKey || 'sk-sa-YOUR_API_KEY';
+  if (tab === 'python') {
+    return `from openai import OpenAI
+
+client = OpenAI(
+    api_key="${key}",
+    base_url="${PUBLIC_V1_URL}"
+)
+
+res = client.chat.completions.create(
+    model="claude-sonnet-4.5",
+    messages=[{"role": "user", "content": "Halo ScratchAgent!"}]
+)
+print(res.choices[0].message.content)`;
+  }
+  if (tab === 'cursor') {
+    return `1. Buka Settings -> Models di Cursor / Cline / Roo Code
+2. Provider : OpenAI Compatible
+3. Base URL : ${PUBLIC_V1_URL}
+4. API Key  : ${key}
+5. Model ID : claude-sonnet-4.5 (atau copy dari katalog di atas)`;
+  }
+  if (tab === 'node') {
+    return `import OpenAI from 'openai';
+
+const client = new OpenAI({
+  apiKey: '${key}',
+  baseURL: '${PUBLIC_V1_URL}',
+});
+
+const res = await client.chat.completions.create({
+  model: 'deepseek-v4-pro',
+  messages: [{ role: 'user', content: 'Halo ScratchAgent!' }],
+});
+console.log(res.choices[0].message.content);`;
+  }
+  return `curl ${PUBLIC_V1_URL}/chat/completions \\
+  -H "Authorization: Bearer ${key}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "claude-sonnet-4.5",
+    "messages": [{"role": "user", "content": "Halo ScratchAgent!"}]
+  }'`;
+}
+
+function switchSnippetTab(tab, btnEl) {
+  currentSnippetTab = tab;
+  document.querySelectorAll('.tab-row .tab-btn').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  const box = document.getElementById('dashSnippetBox');
+  if (box) box.textContent = buildSnippet(tab, activeApiKey);
+}
+
+function copyCurrentSnippet() {
+  const box = document.getElementById('dashSnippetBox');
+  if (box) copyText(box.textContent, 'Config snippet copied!');
+}
+
+function copyActiveApiKey() {
+  if (activeApiKey) copyText(activeApiKey, 'API Key copied!');
+}
+
+function renderDashboard(data, rawKey) {
+  activeApiKey = rawKey;
+  activeDashData = data;
+  document.getElementById('dashLoginBox').style.display = 'none';
+  document.getElementById('dashPanel').style.display = 'block';
+  document.getElementById('dashKeyMasked').textContent = data.key_prefix || (rawKey.slice(0, 10) + '...' + rawKey.slice(-4));
+
+  const badge = document.getElementById('dashStatusBadge');
+  if (data.status === 'active') {
+    badge.textContent = '✓ AKTIF';
+    badge.className = 'badge badge-volt';
+  } else if (data.status === 'expired') {
+    badge.textContent = '⌛ KEDALUWARSA';
+    badge.className = 'badge badge-grape';
+  } else {
+    badge.textContent = '⚠ KUOTA HABIS';
+    badge.className = 'badge badge-ice';
+  }
+
+  const bal = Number(data.balance || 0);
+  const used = Number(data.used_total || 0);
+  const total = Math.max(bal + used, 1);
+  const pctLeft = Math.max(0, Math.min(100, Math.round((bal / total) * 100)));
+
+  document.getElementById('dashBalanceVal').textContent = bal.toLocaleString('id-ID');
+  document.getElementById('dashUsedVal').textContent = used.toLocaleString('id-ID');
+  document.getElementById('dashQuotaBar').style.width = pctLeft + '%';
+  document.getElementById('dashQuotaPct').textContent = pctLeft + '% kuota tersisa dari ' + (bal + used).toLocaleString('id-ID') + ' token';
+
+  const s30 = data.last_30_days || {};
+  document.getElementById('dashReqCountVal').textContent = Number(s30.requests || 0).toLocaleString('id-ID');
+  document.getElementById('dashRawTokensNote').textContent = '30 hari: ' + Number(s30.charged_tokens || 0).toLocaleString('id-ID') + ' token charged';
+  document.getElementById('dashExpiresVal').textContent = formatDateId(data.expires_at);
+
+  const byModelBody = document.getElementById('dashByModelBody');
+  const byModel = Array.isArray(data.by_model) ? data.by_model : [];
+  if (byModel.length === 0) {
+    byModelBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#555;">Belum ada pemakaian tercatat.</td></tr>';
+  } else {
+    byModelBody.innerHTML = byModel.map(r => `
+      <tr>
+        <td><strong>${r.model}</strong></td>
+        <td>${Number(r.requests || 0).toLocaleString('id-ID')}</td>
+        <td>${Number(r.charged_tokens || 0).toLocaleString('id-ID')}</td>
+        <td>${r.avg_latency_ms ? r.avg_latency_ms + ' ms' : '-'}</td>
+      </tr>
+    `).join('');
+  }
+
+  const logsBody = document.getElementById('dashRecentLogsBody');
+  const logs = Array.isArray(data.recent_logs) ? data.recent_logs : [];
+  if (logs.length === 0) {
+    logsBody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#555;">Belum ada log request.</td></tr>';
+  } else {
+    logsBody.innerHTML = logs.map(l => `
+      <tr>
+        <td>${formatDateId(l.created_at)}</td>
+        <td><strong>${l.model}</strong></td>
+        <td>${Number(l.charged_tokens || 0).toLocaleString('id-ID')}</td>
+        <td>${l.latency_ms ? l.latency_ms + ' ms' : 'OK'}</td>
+      </tr>
+    `).join('');
+  }
+
+  document.getElementById('dashSnippetBox').textContent = buildSnippet(currentSnippetTab, rawKey);
+}
+
+async function loadDashboardWithKey(rawKey, silent) {
+  const errBox = document.getElementById('dashLoginError');
+  const btn = document.getElementById('dashLoginBtn');
+  if (errBox) errBox.style.display = 'none';
+  if (btn) btn.textContent = '⏳ Memuat...';
+  try {
+    const r = await fetch(API_BASE + '/auth/dashboard', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ api_key: rawKey.trim() }),
+    });
+    const j = await r.json();
+    if (!r.ok) {
+      throw new Error((j.error && j.error.message) || 'API Key tidak valid atau belum terdaftar.');
+    }
+    if (document.getElementById('dashRememberKey').checked) {
+      localStorage.setItem(STORAGE_KEY, rawKey.trim());
+    }
+    renderDashboard(j, rawKey.trim());
+    if (!silent) showToast('Dashboard berhasil dimuat!');
+  } catch (err) {
+    if (!silent && errBox) {
+      errBox.textContent = '✕ ' + (err.message || 'Gagal memuat dashboard. Pastikan server gateway aktif.');
+      errBox.style.display = 'block';
+    }
+  } finally {
+    if (btn) btn.textContent = 'Cek Kuota & Masuk →';
+  }
+}
+
+function handleDashboardLogin(e) {
+  e.preventDefault();
+  const key = document.getElementById('dashApiKeyInput').value.trim();
+  if (!key) return;
+  loadDashboardWithKey(key, false);
+}
+
+function refreshDashboard() {
+  if (activeApiKey) loadDashboardWithKey(activeApiKey, false);
+}
+
+function logoutDashboard() {
+  activeApiKey = '';
+  activeDashData = null;
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('dashPanel').style.display = 'none';
+  document.getElementById('dashLoginBox').style.display = 'block';
+  document.getElementById('dashApiKeyInput').value = '';
+  showToast('Sesi keluar');
+}
+
+function openTopupFromDashboard() {
+  openCheckoutModal('200M', 'topup', activeApiKey);
+}
+
+// Auto-login jika key tersimpan di localStorage
+(function restoreDashboardSession() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    document.getElementById('dashApiKeyInput').value = saved;
+    loadDashboardWithKey(saved, true);
+  }
+})();
+
+// ─── CHECKOUT MODAL QRIS (QIOSPAY) ───
+let checkoutKind = 'new';
+let activeInvoiceOrder = null;
+let invoicePollTimer = null;
+
+function setCheckoutKind(kind) {
+  checkoutKind = kind;
+  document.getElementById('btnModeNew').classList.toggle('active', kind === 'new');
+  document.getElementById('btnModeTopup').classList.toggle('active', kind === 'topup');
+  document.getElementById('modalTopupKeyWrap').style.display = kind === 'topup' ? 'block' : 'none';
+  if (kind === 'topup' && activeApiKey && !document.getElementById('modalTopupKeyInput').value) {
+    document.getElementById('modalTopupKeyInput').value = activeApiKey;
+  }
+}
+
+function updateModalPkgSummary() {
+  const code = document.getElementById('modalPkgSelect').value;
+  document.getElementById('modalPkgTitle').textContent = 'Paket Token AI ' + code;
+}
+
+function openCheckoutModal(pkgCode, kind, prefillKey) {
+  stopInvoicePolling();
+  document.getElementById('modalStepForm').style.display = 'block';
+  document.getElementById('modalStepInvoice').style.display = 'none';
+  document.getElementById('modalStepDelivered').style.display = 'none';
+  document.getElementById('modalFormError').style.display = 'none';
+  if (pkgCode) document.getElementById('modalPkgSelect').value = pkgCode;
+  updateModalPkgSummary();
+  setCheckoutKind(kind || 'new');
+  if (prefillKey) document.getElementById('modalTopupKeyInput').value = prefillKey;
+  document.getElementById('qrisModal').classList.add('open');
+}
+
+function closeCheckoutModal() {
+  stopInvoicePolling();
+  document.getElementById('qrisModal').classList.remove('open');
+}
+
+function stopInvoicePolling() {
+  if (invoicePollTimer) {
+    clearInterval(invoicePollTimer);
+    invoicePollTimer = null;
+  }
+}
+
+async function submitCreateInvoice() {
+  const pkgCode = document.getElementById('modalPkgSelect').value;
+  const topupKey = document.getElementById('modalTopupKeyInput').value.trim();
+  const contact = document.getElementById('modalContactInput').value.trim();
+  const errEl = document.getElementById('modalFormError');
+  const btn = document.getElementById('btnCreateInvoice');
+  errEl.style.display = 'none';
+
+  if (checkoutKind === 'topup' && !topupKey) {
+    errEl.textContent = '✕ Masukkan API Key (sk-sa-...) yang ingin di-topup.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ Membuat QRIS...';
+  try {
+    const r = await fetch(API_BASE + '/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        package_code: pkgCode,
+        kind: checkoutKind,
+        api_key: checkoutKind === 'topup' ? topupKey : null,
+        contact: contact || null,
+      }),
+    });
+    const j = await r.json();
+    if (!r.ok) {
+      throw new Error((j.error && j.error.message) || 'Gagal membuat invoice QRIS.');
+    }
+    showInvoiceStep(j.order);
+  } catch (err) {
+    errEl.textContent = '✕ ' + (err.message || 'Tidak dapat terhubung ke server pembayaran.');
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '💳 Buat Invoice QRIS Sekarang →';
+  }
+}
+
+function showInvoiceStep(order) {
+  activeInvoiceOrder = order;
+  document.getElementById('modalStepForm').style.display = 'none';
+  document.getElementById('modalStepDelivered').style.display = 'none';
+  document.getElementById('modalStepInvoice').style.display = 'block';
+
+  document.getElementById('invRefText').textContent = 'ID Order: ' + order.ref;
+  document.getElementById('invPkgText').textContent = (order.kind === 'topup' ? 'Top-Up ' : 'Token AI ') + order.package_code + ' (' + formatTokens(order.tokens) + ')';
+  document.getElementById('invBasePriceText').textContent = formatIdr(order.base_price_idr);
+  document.getElementById('invUniqueCodeText').textContent = '+' + String(order.unique_code || 0).padStart(3, '0');
+  document.getElementById('invTotalAmountText').textContent = formatIdr(order.amount_idr);
+  document.getElementById('invPollStatusText').textContent = '⏳ Menunggu pembayaran... (dicek otomatis tiap 4 detik)';
+
+  const imgEl = document.getElementById('invQrImg');
+  const fbEl = document.getElementById('invQrFallback');
+  const qrSrc = order.qr_url || (order.qr_string
+    ? 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(order.qr_string)
+    : '');
+  if (qrSrc) {
+    imgEl.src = qrSrc;
+    imgEl.style.display = 'block';
+    fbEl.style.display = 'none';
+  } else {
+    imgEl.style.display = 'none';
+    fbEl.style.display = 'block';
+    fbEl.textContent = 'Scan QRIS untuk menyelesaikan pembayaran.';
+  }
+
+  stopInvoicePolling();
+  invoicePollTimer = setInterval(() => pollActiveInvoice(true), 4000);
+}
+
+async function pollActiveInvoice(silent) {
+  if (!activeInvoiceOrder || !activeInvoiceOrder.ref) return;
+  const statusEl = document.getElementById('invPollStatusText');
+  if (!silent && statusEl) statusEl.textContent = '🔄 Mengecek status pembayaran ke QiosPay...';
+  try {
+    const r = await fetch(API_BASE + '/orders/' + encodeURIComponent(activeInvoiceOrder.ref) + '/check', {
+      method: 'POST',
+    });
+    if (!r.ok) return;
+    const j = await r.json();
+    const ord = j.order;
+    if (!ord) return;
+    activeInvoiceOrder = ord;
+    if (ord.status === 'delivered' && ord.delivered) {
+      stopInvoicePolling();
+      showDeliveredStep(ord);
+    } else if (ord.status === 'expired' || ord.status === 'failed') {
+      stopInvoicePolling();
+      if (statusEl) statusEl.textContent = '✕ Invoice ini sudah kedaluwarsa / dibatalkan.';
+    } else if (!silent && statusEl) {
+      statusEl.textContent = '⏳ Pembayaran belum masuk. Pastikan transfer persis ' + formatIdr(ord.amount_idr);
+    }
+  } catch (_) {}
+}
+
+function manualCheckInvoice() {
+  pollActiveInvoice(false);
+}
+
+async function cancelActiveInvoice() {
+  if (!activeInvoiceOrder || !activeInvoiceOrder.ref) {
+    closeCheckoutModal();
+    return;
+  }
+  stopInvoicePolling();
+  try {
+    const r = await fetch(API_BASE + '/orders/' + encodeURIComponent(activeInvoiceOrder.ref) + '/cancel', {
+      method: 'POST',
+    });
+    if (r.ok) {
+      const j = await r.json();
+      if (j.order && j.order.status === 'delivered') {
+        showDeliveredStep(j.order);
+        return;
+      }
+    }
+  } catch (_) {}
+  showToast('Transaksi dibatalkan');
+  closeCheckoutModal();
+}
+
+function showDeliveredStep(ord) {
+  document.getElementById('modalStepForm').style.display = 'none';
+  document.getElementById('modalStepInvoice').style.display = 'none';
+  document.getElementById('modalStepDelivered').style.display = 'block';
+  const d = ord.delivered || {};
+  document.getElementById('delivApiKeyText').textContent = d.api_key || activeApiKey || 'sk-sa-...';
+  document.getElementById('delivQuotaText').textContent = formatTokens(d.token_balance || ord.tokens);
+  document.getElementById('delivExpiresText').textContent = formatDateId(d.expires_at);
+  showToast('Pembayaran diterima! API Key aktif.');
+}
+
+function copyInvoiceAmount() {
+  if (activeInvoiceOrder) {
+    copyText(String(activeInvoiceOrder.amount_idr), 'Nominal ' + activeInvoiceOrder.amount_idr + ' copied!');
+  }
+}
+
+function copyDeliveredKey() {
+  const txt = document.getElementById('delivApiKeyText').textContent;
+  copyText(txt, 'API Key copied!');
+}
+
+function downloadDeliveredKey() {
+  const key = document.getElementById('delivApiKeyText').textContent;
+  const ord = activeInvoiceOrder || {};
+  const content = [
+    '=========================================',
+    'SCRATCHAGENT STORE — AI TOKEN CREDENTIALS',
+    '=========================================',
+    'Order ID   : ' + (ord.ref || '-'),
+    'Paket      : ' + (ord.package_code || '-'),
+    'API Key    : ' + key,
+    'Base URL   : ' + PUBLIC_V1_URL,
+    'Endpoint   : ' + PUBLIC_V1_URL + '/chat/completions',
+    'Dashboard  : https://scratchagent.store/#dashboard',
+    '=========================================',
+  ].join('\r\n');
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'scratchagent-apikey-' + (ord.ref || 'key') + '.txt';
+  a.click();
+}
+
+function openDashboardWithDeliveredKey() {
+  const key = document.getElementById('delivApiKeyText').textContent.trim();
+  closeCheckoutModal();
+  if (key && !key.includes('...')) {
+    document.getElementById('dashApiKeyInput').value = key;
+    loadDashboardWithKey(key, false);
+  } else if (activeApiKey) {
+    refreshDashboard();
+  }
+  location.hash = '#dashboard';
+}
+
+// ─── ORDER LOOKUP (CEK PESANAN LAMA) ───
+async function handleOrderLookup(e) {
+  e.preventDefault();
+  const ref = document.getElementById('lookupRefInput').value.trim();
+  const box = document.getElementById('lookupResultBox');
+  const btn = document.getElementById('lookupBtn');
+  if (!ref) return;
+  btn.textContent = '⏳ Mengecek...';
+  box.style.display = 'none';
+  try {
+    const r = await fetch(API_BASE + '/orders/' + encodeURIComponent(ref));
+    const j = await r.json();
+    if (!r.ok) {
+      throw new Error((j.error && j.error.message) || 'Pesanan tidak ditemukan.');
+    }
+    const o = j.order;
+    box.style.display = 'block';
+    if (o.status === 'delivered' && o.delivered) {
+      box.innerHTML = `
+        <div style="font-weight:700;color:#006644;margin-bottom:8px;">✓ PESANAN LUNAS (${o.ref})</div>
+        <div style="font-family:var(--ff-mono);font-size:0.85rem;margin-bottom:8px;">
+          • Paket : <strong>${o.package_code}</strong> (${formatTokens(o.tokens)})<br>
+          • API Key : <code style="background:var(--volt);padding:2px 8px;border:1px solid #000;">${o.delivered.api_key}</code><br>
+          • Base URL : <code>${PUBLIC_V1_URL}</code>
+        </div>
+        <button type="button" class="neo-btn sm volt" onclick="copyText('${o.delivered.api_key}', 'API Key copied!')">📋 Copy API Key</button>
+      `;
+    } else if (o.status === 'pending') {
+      box.innerHTML = `
+        <div style="font-weight:700;margin-bottom:8px;">⏳ MENUNGGU PEMBAYARAN (${o.ref})</div>
+        <div style="font-family:var(--ff-mono);font-size:0.85rem;margin-bottom:10px;">
+          • Paket : <strong>${o.package_code}</strong> · Total Transfer: <strong>${formatIdr(o.amount_idr)}</strong>
+        </div>
+        <button type="button" class="neo-btn sm green" onclick='document.getElementById("qrisModal").classList.add("open");showInvoiceStep(${JSON.stringify(o).replace(/'/g, "&#39;")})'>💳 Buka QRIS & Bayar →</button>
+      `;
+    } else {
+      box.innerHTML = `<div style="font-family:var(--ff-mono);font-size:0.85rem;font-weight:700;">Status Pesanan <code>${o.ref}</code>: <strong>${o.status.toUpperCase()}</strong></div>`;
+    }
+  } catch (err) {
+    box.style.display = 'block';
+    box.innerHTML = `<div style="color:#B00020;font-family:var(--ff-mono);font-size:0.85rem;font-weight:700;">✕ ${err.message}</div>`;
+  } finally {
+    btn.textContent = '🔍 Cek Pesanan →';
+  }
 }
 
 // ─── FAQ ACCORDION ───
